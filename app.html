@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — tradewithcaleb</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@200;300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a href="index.html" class="logo sidebar__logo">
+        <svg class="logo__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="10" width="3" height="8" rx="1" fill="currentColor" />
+          <rect x="10.5" y="5" width="3" height="13" rx="1" fill="currentColor" />
+          <rect x="18" y="8" width="3" height="10" rx="1" fill="currentColor" />
+          <path d="M4.5 10V7M12 5V2M19.5 8V5M4.5 18v3M12 18v3M19.5 18v3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+        <span>tradewithcaleb</span>
+      </a>
+
+      <nav class="side-nav" id="sideNav">
+        <span class="side-nav__label">Menu</span>
+        <a href="#/dashboard" data-route="dashboard"><svg class="ico" viewBox="0 0 24 24"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/></svg>Dashboard</a>
+        <a href="#/traders" data-route="traders"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Discover traders</a>
+        <a href="#/portfolio" data-route="portfolio"><svg class="ico" viewBox="0 0 24 24"><path d="M21.2 15.9A10 10 0 1 1 8 2.8"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>Portfolio</a>
+        <a href="#/transactions" data-route="transactions"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></svg>Transactions</a>
+        <span class="side-nav__label">Account</span>
+        <a href="#/settings" data-route="settings"><svg class="ico" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Settings</a>
+      </nav>
+
+      <div class="sidebar__card">
+        <small>Available cash</small>
+        <strong data-bind="cash">$0.00</strong>
+        <button class="btn btn--primary btn--sm btn--block" data-action="deposit">Deposit funds</button>
+      </div>
+
+      <button class="sidebar__logout" data-action="logout">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        Log out
+      </button>
+    </aside>
+    <div class="backdrop" id="backdrop"></div>
+
+    <!-- ===== MAIN ===== -->
+    <div class="main">
+      <header class="topbar">
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+          <span></span><span></span><span></span>
+        </button>
+        <h2 class="topbar__title" id="pageTitle">Dashboard</h2>
+
+        <form class="topbar__search" id="globalSearch" role="search">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" placeholder="Search traders, markets…" aria-label="Search traders" />
+        </form>
+
+        <div class="topbar__actions" style="display:flex;gap:10px;align-items:center">
+          <button class="icon-btn" data-action="notifications" aria-label="Notifications">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <i class="badge-dot"></i>
+          </button>
+          <a href="#/settings" class="topbar__user" aria-label="Account settings">
+            <span class="avatar avatar--sm" id="userAvatar"></span>
+            <span id="userName"></span>
+          </a>
+        </div>
+      </header>
+
+      <main class="view" id="view" tabindex="-1"></main>
+    </div>
+
+    <!-- ===== MOBILE TAB BAR ===== -->
+    <nav class="tabbar" aria-label="Quick navigation">
+      <a href="#/dashboard" data-route="dashboard"><svg class="ico" viewBox="0 0 24 24"><path d="M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 3v6h8V3z"/></svg>Home</a>
+      <a href="#/traders" data-route="traders"><svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>Traders</a>
+      <a href="#/portfolio" data-route="portfolio"><svg class="ico" viewBox="0 0 24 24"><path d="M21.2 15.9A10 10 0 1 1 8 2.8"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>Portfolio</a>
+      <a href="#/transactions" data-route="transactions"><svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></svg>History</a>
+      <a href="#/settings" data-route="settings"><svg class="ico" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Settings</a>
+    </nav>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

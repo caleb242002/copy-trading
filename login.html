@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in — tradewithcaleb</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@200;300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="auth">
+    <!-- Brand side -->
+    <aside class="auth__brand">
+      <div class="auth__glow"></div>
+      <a href="index.html" class="logo">
+        <svg class="logo__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="10" width="3" height="8" rx="1" fill="currentColor" />
+          <rect x="10.5" y="5" width="3" height="13" rx="1" fill="currentColor" />
+          <rect x="18" y="8" width="3" height="10" rx="1" fill="currentColor" />
+          <path d="M4.5 10V7M12 5V2M19.5 8V5M4.5 18v3M12 18v3M19.5 18v3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+        <span>tradewithcaleb</span>
+      </a>
+
+      <div class="auth__copy">
+        <h1>
+          <span class="accent-text">Copy the experts.</span>
+          <span class="light">Grow your portfolio.</span>
+        </h1>
+        <p>Follow proven traders across more than 50 assets. Pick a strategy you like and mirror their trades automatically.</p>
+        <ul class="auth__points">
+          <li><span class="tx-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Verified track records with full history</li>
+          <li><span class="tx-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Stop-loss protection on every copy</li>
+          <li><span class="tx-icon"><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Pause or stop copying at any time</li>
+        </ul>
+      </div>
+
+      <p class="auth__foot">Demo environment. No real money or trades are involved.</p>
+    </aside>
+
+    <!-- Form side -->
+    <main class="auth__form-side">
+      <div class="auth__card">
+        <a href="index.html" class="logo auth__mobile-logo">
+          <svg class="logo__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="10" width="3" height="8" rx="1" fill="currentColor" />
+            <rect x="10.5" y="5" width="3" height="13" rx="1" fill="currentColor" />
+            <rect x="18" y="8" width="3" height="10" rx="1" fill="currentColor" />
+          </svg>
+          <span>tradewithcaleb</span>
+        </a>
+
+        <h2 id="authTitle">Welcome back</h2>
+        <p id="authSub">Sign in to your investor account.</p>
+
+        <div class="seg auth__tabs" role="tablist">
+          <button type="button" role="tab" data-tab="login" class="is-active">Log in</button>
+          <button type="button" role="tab" data-tab="register">Create account</button>
+        </div>
+
+        <!-- Login -->
+        <form class="auth__form is-active" id="loginForm" data-form="login" novalidate>
+          <div class="notice notice--info">
+            Demo login: <strong>demo@tradewithcaleb.com</strong> / <strong>demo1234</strong>
+          </div>
+          <div class="field">
+            <label for="loginEmail">Email</label>
+            <input class="input" id="loginEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+            <span class="error"></span>
+          </div>
+          <div class="field">
+            <label for="loginPass">Password</label>
+            <input class="input" id="loginPass" name="password" type="password" autocomplete="current-password" placeholder="Your password" />
+            <span class="error"></span>
+          </div>
+          <div class="auth__row">
+            <label class="check"><input type="checkbox" name="remember" checked /> Remember me</label>
+            <a href="#" id="forgot">Forgot password?</a>
+          </div>
+          <button class="btn btn--primary btn--block" type="submit">Log in</button>
+          <div class="divider">or</div>
+          <button class="btn btn--outline btn--block" type="button" id="demoBtn">Continue with demo account</button>
+        </form>
+
+        <!-- Register -->
+        <form class="auth__form" id="registerForm" data-form="register" novalidate>
+          <div class="field">
+            <label for="regName">Full name</label>
+            <input class="input" id="regName" name="name" autocomplete="name" placeholder="Jane Doe" />
+            <span class="error"></span>
+          </div>
+          <div class="field">
+            <label for="regEmail">Email</label>
+            <input class="input" id="regEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+            <span class="error"></span>
+          </div>
+          <div class="field">
+            <label for="regPass">Password</label>
+            <input class="input" id="regPass" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" />
+            <div class="strength" id="strength"><i></i><i></i><i></i><i></i></div>
+            <span class="error"></span>
+          </div>
+          <div class="field">
+            <label for="regConfirm">Confirm password</label>
+            <input class="input" id="regConfirm" name="confirm" type="password" autocomplete="new-password" />
+            <span class="error"></span>
+          </div>
+          <div class="field">
+            <label class="check"><input type="checkbox" name="terms" /> I understand this is a demo and agree to the terms</label>
+            <span class="error"></span>
+          </div>
+          <button class="btn btn--primary btn--block" type="submit">Create account</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+  <script src="auth.js"></script>
+</body>
+</html>
