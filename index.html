@@ -83,10 +83,11 @@
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
           </span>
         </a>
+        <p class="hero__risk">Trading involves risk and you may lose capital. Figures shown are illustrative, not a guarantee of returns.</p>
       </div>
 
       <!-- Right: phone mockup -->
-      <div class="hero__visual-wrap" id="visualWrap">
+      <div class="hero__visual-wrap" id="visualWrap" aria-hidden="true">
       <div class="hero__visual" id="visual">
         <div class="backplate"></div>
 
@@ -159,6 +160,133 @@
       </div>
     </div>
   </section>
+
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <p class="section__eyebrow">How it works</p>
+      <h2 class="section__title">Copy trading in three steps</h2>
+      <p class="section__lead">Follow experienced traders and keep track of everything from one account.</p>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step__num">1</span>
+          <h3>Open an account</h3>
+          <p>Register in minutes and complete verification so your account is ready to use.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">2</span>
+          <h3>Choose a trader to copy</h3>
+          <p>Browse the Traders page, review each trader's history and approach, then pick who to follow.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">3</span>
+          <h3>Track your results</h3>
+          <p>Use your Dashboard, Portfolio and History pages to see open positions and past activity.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== MARKETS ===== -->
+  <section class="section section--alt" id="markets">
+    <div class="container">
+      <p class="section__eyebrow">Markets</p>
+      <h2 class="section__title">One account, many markets</h2>
+      <p class="section__lead">Access a range of asset classes without switching platforms.</p>
+
+      <ul class="markets">
+        <li><h3>Stocks</h3><p>Well-known global companies.</p></li>
+        <li><h3>Indices</h3><p>Baskets that track whole markets.</p></li>
+        <li><h3>Metals</h3><p>Precious and industrial metals.</p></li>
+        <li><h3>Commodities</h3><p>Energy and agricultural products.</p></li>
+        <li><h3>ETFs</h3><p>Funds that track a market or sector.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== RISK ===== -->
+  <section class="section" id="risk">
+    <div class="container">
+      <div class="risk-card">
+        <h2>Understand the risks before you start</h2>
+        <ul>
+          <li>Trading and copy trading involve a high level of risk. You can lose some or all of the money you put in.</li>
+          <li>A trader's past results do not guarantee future results.</li>
+          <li>Only trade with money you can afford to lose.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section section--alt" id="faq">
+    <div class="container container--narrow">
+      <p class="section__eyebrow">FAQ</p>
+      <h2 class="section__title">Common questions</h2>
+
+      <div class="faq">
+        <details>
+          <summary>What is copy trading?</summary>
+          <p>Copy trading lets you follow an experienced trader and have their trades mirrored in your account, instead of choosing every trade yourself.</p>
+        </details>
+        <details>
+          <summary>Can I lose money?</summary>
+          <p>Yes. All trading carries risk, and you can lose some or all of your capital. Copying a trader does not remove that risk.</p>
+        </details>
+        <details>
+          <summary>Are returns guaranteed?</summary>
+          <p>No. Nobody can guarantee returns, and past performance does not predict future results.</p>
+        </details>
+        <details>
+          <summary>What are the fees and the minimum deposit?</summary>
+          <p><span class="todo">[ADD: fee structure and minimum deposit]</span></p>
+        </details>
+        <details>
+          <summary>How do deposits and withdrawals work?</summary>
+          <p><span class="todo">[ADD: supported payment methods, processing times and withdrawal conditions]</span></p>
+        </details>
+        <details>
+          <summary>Who operates this platform, and is it regulated?</summary>
+          <p><span class="todo">[ADD: registered company name, registration number and regulatory status]</span></p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FINAL CTA ===== -->
+  <section class="section section--cta">
+    <div class="container cta-band">
+      <h2 class="section__title">Ready to take a look?</h2>
+      <p class="section__lead">Create an account and explore the platform at your own pace.</p>
+      <a href="login.html#register" class="btn btn--primary btn--lg">Open an Account</a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="index.html" class="logo"><span>tradewithcaleb</span></a>
+          <p class="footer__company"><span class="todo">[ADD: registered company name and address]</span></p>
+        </div>
+        <nav class="footer__links" aria-label="Footer">
+          <a href="#how-it-works">How it works</a>
+          <a href="#markets">Markets</a>
+          <a href="#faq">FAQ</a>
+          <a href="terms.html">Terms</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="risk-disclosure.html">Risk disclosure</a>
+        </nav>
+      </div>
+      <p class="footer__risk">
+        <strong>Risk warning:</strong> Trading and copy trading involve a high level of risk and may result in the loss of some or all of your capital. Past performance is not a reliable indicator of future results. Figures and balances shown on this page are for illustration only. Brand names and logos shown belong to their respective owners and do not imply any affiliation or endorsement.
+      </p>
+      <p class="footer__copy">&copy; <span id="year">2026</span> tradewithcaleb. All rights reserved.</p>
+    </div>
+  </footer>
 
   <script src="script.js"></script>
 </body>

@@ -2,23 +2,39 @@ const header = document.querySelector(".header");
 const burger = document.getElementById("burger");
 const nav = document.getElementById("nav");
 
-window.addEventListener("scroll", () => {
+const backdrop = document.createElement("div");
+backdrop.className = "nav-backdrop";
+document.body.appendChild(backdrop);
+
+function onScroll() {
   header.classList.toggle("is-scrolled", window.scrollY > 10);
-});
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
 
-burger.addEventListener("click", () => {
-  const open = nav.classList.toggle("is-open");
+function setMenu(open) {
+  nav.classList.toggle("is-open", open);
   burger.classList.toggle("is-open", open);
-  burger.setAttribute("aria-expanded", open);
-});
+  backdrop.classList.toggle("is-open", open);
+  document.body.classList.toggle("nav-open", open);
+  burger.setAttribute("aria-expanded", String(open));
+}
 
+burger.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+backdrop.addEventListener("click", () => setMenu(false));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && nav.classList.contains("is-open")) {
+    setMenu(false);
+    burger.focus();
+  }
+});
 nav.querySelectorAll("a").forEach((link) =>
-  link.addEventListener("click", () => {
-    nav.classList.remove("is-open");
-    burger.classList.remove("is-open");
-    burger.setAttribute("aria-expanded", false);
-  })
+  link.addEventListener("click", () => setMenu(false))
 );
+// If the window is widened past the mobile breakpoint, reset the menu
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 960) setMenu(false);
+});
 
 // Scale the phone mockup so the hero fits the column width and the screen height
 const visualWrap = document.getElementById("visualWrap");
@@ -42,4 +58,8 @@ function fitVisual() {
 }
 
 window.addEventListener("resize", fitVisual);
+window.addEventListener("load", fitVisual);
 fitVisual();
+
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
